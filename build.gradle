@@ -1,0 +1,50 @@
+/*
+ * build.gradle — основной файл сборки проекта.
+ *
+ * plugins { id 'application' } — подключает плагин 'application',
+ * который позволяет запускать Java-приложение через Gradle (./gradlew run).
+ *
+ * repositories { mavenCentral() } — указывает Gradle искать зависимости
+ * в центральном репозитории Maven (https://repo.maven.org).
+ *
+ * dependencies { ... } — секция объявления внешних библиотек:
+ *   - Lanterna: библиотека для построения текстового (консольного) интерфейса,
+ *     аналог ncurses для Java. Позволяет рисовать символы в терминале с цветами.
+ *   - Gson: библиотека Google для сериализации/десериализации Java-объектов в JSON.
+ *     Используется для сохранения и загрузки игрового прогресса (data layer).
+ *
+ * java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+ *   — указывает Gradle использовать Java 21 для компиляции и запуска.
+ *
+ * application { mainClass = '...' } — точка входа в программу (метод main).
+ *
+ * run { standardInput = System.in } — необходимо, чтобы Gradle
+ *   перенаправлял ввод с клавиатуры в запущенное приложение.
+ */
+
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.googlecode.lanterna:lanterna:3.1.2'
+    implementation 'com.google.code.gson:gson:2.11.0'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'com.rogue.Main'
+}
+
+run {
+    standardInput = System.in
+}

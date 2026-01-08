@@ -1,0 +1,4 @@
+// settings.gradle — файл настроек Gradle-проекта.
+// rootProject.name задаёт имя корневого проекта, используемое
+// при сборке и в выходных артефактах (JAR-файлах и т.д.).
+rootProject.name = 'java-rogue'
