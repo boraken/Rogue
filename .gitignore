@@ -12,3 +12,6 @@ build/
 
 # Java
 *.class
+
+# Runtime save state
+data/
